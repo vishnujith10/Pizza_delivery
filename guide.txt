@@ -1,0 +1,52 @@
+========================================================================
+🍕 PIZZA DELIVERY APP - QUICK SETUP GUIDE 🍕
+========================================================================
+
+Follow these exact steps to get the project running on your laptop.
+
+------------------------------------------------------------------------
+STEP 1: DATABASE SETUP (MONGODB)
+------------------------------------------------------------------------
+1. Download and install MongoDB Community Server & MongoDB Compass.
+2. Open Windows PowerShell as an ADMINISTRATOR.
+3. Run this command to start the database service:
+   net start MongoDB
+4. Open MongoDB Compass and click the green "Connect" button 
+   using the default url (mongodb://localhost:27017).
+
+------------------------------------------------------------------------
+STEP 2: ENVIRONMENT SETUP
+------------------------------------------------------------------------
+1. Create a new file named `.env` in the root folder (Pizza-Delivery/).
+2. Paste the following configuration lines inside it:
+
+PORT=5000
+MONGO_URI=mongodb://127.0.0.1:27017/pizza-delivery
+STRIPE_SECRET_KEY=sk_test_51PrKHuL1kzVLHJCLyUohkHDpzVRTBSTpideJUVAja67FG3ONDsgsBGlEfWm6Y3qQrllMnRHl7MmigNPsOvNa0sj400hRyndJ6u
+
+------------------------------------------------------------------------
+STEP 3: INSTALL DEPENDENCIES & RUN THE APPLICATION
+------------------------------------------------------------------------
+Open the project folder in VS Code, open the terminal, and run:
+
+1. Install root & backend dependencies:
+   npm install
+
+2. Start the Backend Server:
+   npm run dev
+   (Keep this terminal open! It should say "Server running on port 5000")
+
+3. Open a SECOND terminal window in VS Code, move to the frontend,
+   install dependencies, and launch:
+   cd client
+   npm install
+   npm start
+
+------------------------------------------------------------------------
+STEP 4: TEST THE APP
+------------------------------------------------------------------------
+* Your browser will automatically open http://localhost:3000.
+* To test the payment system, click "Pay Now" on the Cart page.
+* Use the card number '4242 4242 4242 4242' with any future expiry date 
+  and any 3-digit CVC number to make a successful mock purchase.
+========================================================================

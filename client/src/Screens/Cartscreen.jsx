@@ -2,6 +2,7 @@ import React from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { addToCart, deleteFromCart } from '../actions/cartActions';
 import Checkout from '../Components/Checkout';
+import { resolvePizzaImage } from '../utils/pizzaImages';
 export default function Cartscreen() {
   const cartstate = useSelector(state => state.cartReducer);
   const cartItems = cartstate.cartItems;
@@ -16,7 +17,7 @@ export default function Cartscreen() {
           {cartItems.map(item => (
             <div className="cart-item" key={item._id}>
               <div className="cart-item-details">
-                <img src={item.image} alt={item.name} className="cart-item-image" />
+                <img src={resolvePizzaImage(item.image, item.name)} alt={item.name} className="cart-item-image" />
                 <div>
                   <h5 className="cart-item-name">{item.name}</h5>
                   <h6 className="cart-item-variant">{item.variants}</h6>

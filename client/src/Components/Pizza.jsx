@@ -3,6 +3,7 @@ import Modal from 'react-bootstrap/Modal';
 import { useDispatch } from 'react-redux';
 import { addToCart } from '../actions/cartActions';
 import '../Components/Navbar'
+import { resolvePizzaImage } from '../utils/pizzaImages';
 export default function Pizza({ pizza }) {
     const [quantity, setQuantity] = useState(1);
     const [variant, setVariant] = useState('small');
@@ -23,7 +24,7 @@ export default function Pizza({ pizza }) {
             <div style={{ margin: '52px' }} className='shadow-lg p-3 mb-5  rounded'>
             <div className='main' onClick={handleShow}>
                 <h1>{pizza.name}</h1>
-                <img src={pizza.image} className='img-fluid' style={{ height: '200px', width: '200px', objectFit: 'contain' }} alt={pizza.name} />
+                <img src={resolvePizzaImage(pizza.image, pizza.name)} className='img-fluid' style={{ height: '200px', width: '200px', objectFit: 'contain' }} alt={pizza.name} />
             </div>
 
             <div className='flex-container'>
@@ -58,7 +59,7 @@ export default function Pizza({ pizza }) {
                 </Modal.Header>
 
                 <Modal.Body className="row justify-content-center" style={{backgroundColor:"#1c1c1c" ,color:"#e0e0e0"}}>
-                    <img src={pizza.image} className='img-fluid' style={{ height: "400px" }} alt={pizza.name} />
+                    <img src={resolvePizzaImage(pizza.image, pizza.name)} className='img-fluid' style={{ height: "400px" }} alt={pizza.name} />
                     <p>{pizza.description}</p>
                 </Modal.Body>
 

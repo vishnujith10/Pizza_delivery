@@ -1,3 +1,5 @@
+import { LOCAL_PIZZA_IMAGES } from "./utils/pizzaImages";
+
 const pizzas = [
   {
     name: "PEPPER BARBECUE CHICKEN",
@@ -10,7 +12,7 @@ const pizzas = [
       },
     ],
     category: "nonveg",
-    image: "https://www.dominos.co.in/files/items/Pepper_Barbeque.jpg",
+    image: LOCAL_PIZZA_IMAGES["PEPPER BARBECUE CHICKEN"],
     description: "a non-vegetarian pizza from Domino's that's made with a blend of spices, chicken, crispy crusts, and stringy cheese",
   },
   {
@@ -24,7 +26,7 @@ const pizzas = [
       },
     ],
     category: "veg",
-    image: "https://www.dominos.co.in/files/items/Farmhouse.jpg",
+    image: LOCAL_PIZZA_IMAGES["FARM HOUSE"],
     description: "A pizza that goes ballistic on veggies! Check out this mouth watering overload of crunchy, crisp capsicum, succulent mushrooms and fresh tomatoes",
   },
   {
@@ -38,7 +40,7 @@ const pizzas = [
       },
     ],
     category: "veg",
-    image: "https://www.dominos.co.in/files/items/Mexican_Green_Wave.jpg",
+    image: LOCAL_PIZZA_IMAGES["MEXICAN GREEN WAVE"],
     description: "A pizza loaded with crunchy onions, crisp capsicum, juicy tomatoes and jalapeno with a liberal sprinkling of exotic Mexican herbs.",
   },
   {
@@ -52,7 +54,7 @@ const pizzas = [
       },
     ],
     category: "nonveg",
-    image: "https://www.dominos.co.in/files/items/MicrosoftTeams-image_(14).png",
+    image: LOCAL_PIZZA_IMAGES["CHICKEN GOLDEN DELIGHT"],
     description: "Mmm! Barbeque chicken with a topping of golden corn loaded with extra cheese. Worth its weight in gold!",
   },
   {
@@ -66,7 +68,7 @@ const pizzas = [
       },
     ],
     category: "nonveg",
-    image: "https://www.dominos.co.in/files/items/MicrosoftTeams-image_(13).png",
+    image: LOCAL_PIZZA_IMAGES["NON VEG SUPREME"],
     description: "Bite into supreme delight of Black Olives, Onions, Grilled Mushrooms, Pepper BBQ Chicken, Peri-Peri Chicken, Grilled Chicken Rashers",
   },
   {
@@ -80,7 +82,7 @@ const pizzas = [
       },
     ],
     category: "nonveg",
-    image: "https://www.dominos.co.in/files/items/MicrosoftTeams-image_(20).png",
+    image: LOCAL_PIZZA_IMAGES["CHICKEN PEPPERONI"],
     description: "A classic American taste! Relish the delectable flavor of Chicken Pepperoni, topped with extra cheese",
   },
 ];

@@ -1,15 +1,25 @@
 const mongoose = require("mongoose");
-require('dotenv').config(); // Ensure this line is at the top to load environment variables
+require('dotenv').config();
 
-const mongoURL = process.env.MONGO_URI || 'mongodb+srv://vishnu:vishnu10@cluster0.xulb2.mongodb.net/mern-pizza';
+if (!process.env.MONGO_URI) {
+    console.error('MONGO_URI is not defined in environment variables');
+    process.exit(1);
+}
 
-mongoose.connect(mongoURL)
-    .then(() => {
-        console.log('Mongo DB Connection Successful');
-    })
-    .catch((error) => {
-        console.error('Mongo DB Connection Failed', error.message);
-    });
+const mongoURL = process.env.MONGO_URI;
+
+const connectDB = async () => {
+    try {
+        await mongoose.connect(mongoURL);
+        console.log('MongoDB Connection Successful');
+    } catch (error) {
+        console.error('MongoDB Connection Failed:', error.message);
+        console.error('Please check your MongoDB connection string and make sure your IP is whitelisted in MongoDB Atlas');
+        process.exit(1);
+    }
+};
+
+connectDB();
 
 module.exports = mongoose;
 

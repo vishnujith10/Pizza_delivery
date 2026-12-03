@@ -36,9 +36,9 @@ if (fs.existsSync(sourceDir)) {
     
     // Verify the copy
     if (fs.existsSync(path.join(destDir, 'index.html'))) {
-        console.log('✓ index.html found in build directory');
+        console.log('✓  found in build directory');
     } else {
-        console.error('✗ index.html NOT found in build directory');
+        console.error('✗  NOT found in build directory');
         process.exit(1);
     }
 } else {

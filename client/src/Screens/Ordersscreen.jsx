@@ -2,6 +2,7 @@ import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { getUserOrders } from "../actions/orderAction";
 import pizzas from "../pizzasdata"; // Make sure to import the pizzas data
+import { resolvePizzaImage } from "../utils/pizzaImages";
 
 export default function Ordersscreen() {
   const dispatch = useDispatch();
@@ -27,7 +28,8 @@ export default function Ordersscreen() {
                 <hr />
                 {order.orderItems.map((item, index) => {
                   // Find the pizza image based on the item name
-                  const pizza = pizzas.find((p) => p.name === item.name);
+                  const pizza = pizzas.find((p) => p.name.trim() === item.name.trim());
+                  const imageSrc = pizza ? pizza.image : resolvePizzaImage(item.image, item.name);
                   return (
                     <div key={index} className="item-details">
                       <div className="item-info">
@@ -35,10 +37,10 @@ export default function Ordersscreen() {
                           {item.name} [{item.variants}] x {item.quantity} = ₹{item.price}
                         </p>
                       </div>
-                      {pizza && (
+                      {imageSrc && (
                         <div className="item-image">
                           <img
-                            src={pizza.image}
+                            src={imageSrc}
                             alt={item.name}
                             className="pizza-image"
                           />
